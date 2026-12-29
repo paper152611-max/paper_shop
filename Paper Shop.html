@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ร้านรหัสเกม (ตัวอย่าง)</title>
+<meta name="claude:search" content="Paper Shop เว็บร้านขายรหัสเกมตัวอย่างภาษาไทยธีมสีเหลือง มีแบนเนอร์ ประกาศ หมวดหมู่ เข้าสู่ระบบ สมัครสมาชิก เติมเงินจำลอง และหลังร้านที่มีกราฟรายได้ 7 วัน ไม่มีการจ่ายเงินจริง">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff6d6;--card:#fff;--ink:#3b2a0c;--mute:#75633c;--sun:#ffc800;--line:#f1dc97;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#201a0b;--card:#30270f;--ink:#fff3cc;--mute:#cdbd8b;--line:#5a4a1b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#201a0b;--card:#30270f;--ink:#fff3cc;--mute:#cdbd8b;--line:#5a4a1b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Mitr,sans-serif}
+main{max-width:1100px;margin:auto;padding:14px 14px 40px}
+h1{font-size:22px;margin:0}h2{font-size:18px;margin:22px 0 6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,input{font:inherit;border-radius:12px;padding:9px 14px}
+button{border:2px solid var(--sun);background:var(--card);color:var(--ink)}
+button.on,button.go{background:var(--sun);color:var(--btn,#3b2a0c)}
+button:disabled{opacity:.5}
+input{width:100%;margin-top:8px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;margin-top:8px}
+.banner{background:linear-gradient(110deg,var(--a,#ff9a1f),var(--sun));color:#3b2a0c;border-radius:18px;padding:30px 18px;font-size:26px;font-weight:500;line-height:1.3}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:140px}
+.bars div{flex:1;text-align:center;font-size:11px}
+.bars i{display:block;background:var(--sun);border-radius:6px 6px 0 0}
+small{color:var(--mute)}
+.hero,.tiles,.cats,.cards{display:grid;gap:12px}
+.banner{display:flex;flex-direction:column;justify-content:center;min-height:170px;border:4px solid var(--sun)}
+.news{max-height:260px;overflow:auto;margin:0}
+.tiles{grid-template-columns:1fr 1fr;margin-top:12px}
+.tiles button,.cats button{background:linear-gradient(110deg,var(--a,#ff9a1f),var(--sun));color:#3b2a0c;min-height:90px;font-size:18px;border-width:4px}
+.cats button{min-height:110px;font-size:24px}
+.cards .box{margin:0}
+@media (min-width:800px){.hero{grid-template-columns:2fr 1fr}.banner{min-height:300px;font-size:44px;padding:40px}.tiles{grid-template-columns:repeat(4,1fr)}.cats{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}nav{justify-content:flex-end}#view>input,#view>button.go{max-width:420px}}
+h1 img{height:36px;vertical-align:middle;margin-right:8px}
+body{background:radial-gradient(circle at 0 0,#ffc80055,transparent 45%),radial-gradient(circle at 100% 35%,#ff9a1f40,transparent 40%),var(--bg);min-height:100vh}
+h1{font-size:30px;font-weight:500}
+h2{display:flex;align-items:center;gap:8px}
+h2::before{content:'';width:8px;height:22px;border-radius:4px;background:linear-gradient(var(--sun),var(--a,#ff9a1f))}
+nav{background:var(--card);padding:8px;border-radius:18px;box-shadow:0 6px 20px #a8740022}
+nav button{border-color:transparent}
+button{cursor:pointer;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 6px 16px #a8740040}
+button:focus-visible,input:focus-visible{outline:3px solid var(--a,#ff9a1f);outline-offset:2px}
+.box{box-shadow:0 6px 18px #a874001f;border-width:1px;border-radius:18px}
+.banner{position:relative;overflow:hidden;border-radius:24px;box-shadow:0 10px 30px #d9800040}
+.banner::after{content:'';position:absolute;right:8%;top:18%;width:110px;height:140px;background:#fffc;border-radius:8px;clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%);transform:rotate(12deg);opacity:.55;pointer-events:none}
+.tiles button,.cats button{border-color:#fff9;border-radius:20px;box-shadow:0 8px 20px #d9800030}
+.cards .row{flex-direction:column;align-items:stretch;text-align:center;padding:20px;border-top:8px solid var(--sun)}
+#view>input{border-radius:14px}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="row"><h1 id="title">Paper Shop</h1><span id="wallet"></span></div>
+
+<nav id="nav"></nav>
+<div id="view"></div>
+</main>
+<script>
+let db={name:'Paper Shop',news:'ยินดีต้อนรับ เปิดร้านแล้ววันนี้',bank:'',items:[{n:'ผจญภัยเกาะลอยฟ้า',c:'ผจญภัย',p:199,s:3},{n:'นักแข่งดาวตก',c:'แข่งรถ',p:129,s:5}],orders:[],coupons:[],services:[],users:[],tops:[],log:[],me:''};
+try{db=JSON.parse(localStorage.getItem('shop3'))||db}catch(e){}
+db.me='';if(db.name==='ร้านรหัสเกม')db.name='Paper Shop';
+const ADMIN=['แอดมิน01','admin01'],ADMINPW='123456789';
+let sub='แดชบอร์ด',page='หน้าหลัก',cat='',ask=-1,reg=false,note='',coupon='',edit=null;
+const save=()=>{try{localStorage.setItem('shop3',JSON.stringify(db))}catch(e){}};
+const el=(t,txt,c)=>{const e=document.createElement(t);if(txt)e.textContent=txt;if(c)e.className=c;return e};
+const btn=(t,f,c)=>{const b=el('button',t,c);b.onclick=f;return b};
+const add=(...a)=>view.append(...a);
+const field=(label,type)=>{const i=el('input');i.placeholder=label;i.ariaLabel=label;i.type=type||'text';return i};
+const isAdmin=()=>ADMIN.includes(db.me);
+const user=()=>db.users.find(u=>u.n===db.me);
+const go=m=>{note=m||'';save();draw()};
+const hash=async t=>{try{return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'x'+t}};
+const when=t=>new Date(t).toLocaleString('th-TH');
+const line=(t,...b)=>{const r=el('div','','box row'),a=el('span');a.append(...b);r.append(el('span',t),a);add(r);return r};
+const del=(list,i)=>btn('ลบ',()=>{list.splice(i,1);go()});
+const form=(labels,label,ok)=>{const f=labels.map(l=>field(l[0],l[1]));add(...f,btn(label,()=>{const v=f.map(i=>i.value.trim());if(v.some((x,i)=>!x||(labels[i][1]==='number'&&!(+x>0))))return go('กรอกให้ครบ ตัวเลขต้องมากกว่า 0');ok(v)},'go'));return f};
+
+const COLORS=[['sun','สีหลัก','#ffc800'],['a','สีไล่เฉด','#ff9a1f'],['bg','สีพื้นหลัง','#fff6d6'],['card','สีกล่อง','#ffffff'],['ink','สีตัวอักษร','#3b2a0c'],['btn','สีตัวอักษรบนปุ่มเด่น','#3b2a0c']];
+const L=k=>(db.look||{})[k];
+const setL=(k,v)=>{db.look={...db.look,[k]:v}};
+function paint(){
+ COLORS.forEach(([k])=>L(k)?document.documentElement.style.setProperty('--'+k,L(k)):document.documentElement.style.removeProperty('--'+k));
+ document.body.style.background=L('wall')?'url('+L('wall')+') center/cover fixed':'';
+ if(L('logo')){const i=el('img');i.src=L('logo');i.alt='';title.prepend(i)}
+}
+function picture(label,key,size){
+ const i=field(label,'file');i.accept='image/*';
+ i.onchange=()=>{const f=i.files[0];if(!f)return;const img=new Image();img.onload=()=>{
+  const k=Math.min(1,size/Math.max(img.width,img.height)),c=el('canvas');c.width=img.width*k;c.height=img.height*k;
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);
+  const old=L(key);setL(key,c.toDataURL(key==='logo'?'image/png':'image/jpeg',.75));
+  try{localStorage.setItem('shop3',JSON.stringify(db));go('เปลี่ยนรูปแล้ว')}catch(e){setL(key,old);go('บันทึกรูปไม่ได้ ลองใช้รูปที่เล็กลง')}
+ };img.src=URL.createObjectURL(f)};
+ add(el('p',label),i);if(L(key))add(btn('เอา'+label+'ออก',()=>{setL(key,'');go()}));
+}
+function decorate(){
+ COLORS.forEach(([k,n,d])=>{const i=field(n,'color');i.value=L(k)||d;i.style.height='44px';i.onchange=()=>{setL(k,i.value);go()};add(el('p',n),i)});
+ picture('โลโก้','logo',160);picture('รูปแบนเนอร์','banner',1100);picture('รูปพื้นหลัง','wall',1100);
+ const keys=[['head','หัวข้อแบนเนอร์','โปรโมชั่นต้อนรับร้านใหม่'],['subhead','ข้อความรองแบนเนอร์','เลือกเกมที่ชอบ รับรหัสหลังซื้อ'],...['หน้าหลัก','เติมเงิน','สินค้าทั่วไป','สั่งซื้อ','ติดต่อเรา'].map(p=>['m_'+p,'ชื่อเมนู '+p,p])];
+ const f=form(keys.map(k=>[k[1]]),'บันทึกข้อความ',v=>{keys.forEach((k,i)=>setL(k[0],v[i]));go('บันทึกแล้ว')});
+ keys.forEach((k,i)=>f[i].value=L(k[0])||k[2]);
+ add(' ',btn('คืนค่าเริ่มต้น',()=>{db.look={};go('คืนค่าแล้ว')}));
+}
+function login(){
+ add(el('h2',reg?'สมัครสมาชิก':'เข้าสู่ระบบ'));
+ form([['ชื่อผู้ใช้'],['รหัสผ่าน','password']],reg?'สมัครสมาชิก':'เข้าสู่ระบบ',async([n,p])=>{
+  if(reg){
+   if(ADMIN.includes(n)||db.users.some(u=>u.n===n))return go('ชื่อนี้ถูกใช้แล้ว');
+   if(p.length<6)return go('รหัสผ่านต้องมีอย่างน้อย 6 ตัว');
+   db.users.push({n,pw:await hash(p),money:0});db.me=n;reg=false;
+  }else if(ADMIN.includes(n)&&p===ADMINPW){db.me=n;db.log.unshift(Date.now());db.log=db.log.slice(0,20)}
+  else{
+   const u=db.users.find(u=>u.n===n),h=await hash(p);
+   if(!u||u.pw!==h)return go('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');
+   if(u.off)return go('บัญชีนี้ถูกระงับ');
+   db.me=n;
+  }
+  page=isAdmin()?'หลังร้าน':'หน้าหลัก';go();
+ });
+ add(' ',btn(reg?'มีบัญชีแล้ว':'ยังไม่มีบัญชี สมัครสมาชิก',()=>{reg=!reg;go()}));
+}
+const open_=p=>{page=p;ask=-1;go()};
+function home(){
+ const hero=el('div','','hero'),ban=el('div',L('head')||'โปรโมชั่นต้อนรับร้านใหม่','banner'),news=el('div','','box news');
+ ban.append(el('small',L('subhead')||'เลือกเกมที่ชอบ รับรหัสหลังซื้อ'));
+ if(L('banner')){ban.style.background='url('+L('banner')+') center/cover';ban.style.color='#fff';ban.style.textShadow='0 2px 6px #000'}
+ news.append(el('h2','ประกาศจากทางร้าน'),...(db.posts||[{m:db.news}]).map(n=>el('div',n.m+(n.t?' ('+when(n.t)+')':''),'box')));
+ hero.append(ban,news);
+ const t=el('div','','tiles'),c=el('div','','cats');
+ t.append(...[['เติมเงิน','เติมเงิน'],['สินค้าทั้งหมด','สินค้าทั่วไป'],['รหัสที่ซื้อแล้ว','สั่งซื้อ'],['ติดต่อเรา','ติดต่อเรา']].filter(x=>!(isAdmin()&&x[1]==='เติมเงิน')).map(x=>btn(x[0],()=>open_(x[1]))));
+ c.append(...[...new Set(db.items.map(i=>i.c))].map(n=>btn('หมวด'+n,()=>{cat=n;open_('สินค้าทั่วไป')})));
+ add(el('h2','โปรโมชั่นและข่าวสาร'),hero,t,el('h2','หมวดหมู่แนะนำ'),c);
+}
+function shop(){
+ const g=el('div','','grid');
+ g.append(...['',...new Set(db.items.map(i=>i.c))].map(c=>btn(c||'ทั้งหมด',()=>{cat=c;ask=-1;go()},c===cat?'on':'')));
+ const k=field('โค้ดคูปองส่วนลด (ถ้ามี)');k.value=coupon;k.oninput=()=>coupon=k.value.trim();
+ const cards=el('div','','cards');
+ add(el('h2','สินค้า'),g,k,el('h2',cat||'ทั้งหมด'),cards);
+ db.items.forEach((x,i)=>{
+  if(cat&&x.c!==cat)return;
+  cards.append(line(x.n+', '+x.p+' บาท, เหลือ '+x.s,btn(!x.s?'หมด':ask===i?'ยืนยันซื้อ':'ซื้อ',()=>{
+   const u=user();
+   if(!x.s)return;
+   if(ask!==i){ask=i;return go()}
+   const c=db.coupons.find(c=>c.c===coupon&&!c.used);
+   if(coupon&&!c)return go('ไม่พบคูปอง หรือถูกใช้แล้ว');
+   const price=Math.max(0,x.p-(c?c.v:0));
+   if(u.money<price)return go('เครดิตไม่พอ กรุณาเติมเงิน');
+   if(c)c.used=true;
+   coupon='';ask=-1;x.s--;u.money-=price;
+   db.orders.unshift({u:u.n,n:x.n,p:price,t:Date.now(),code:'DEMO-'+Math.random().toString(36).slice(2,8).toUpperCase()});
+   go('ซื้อสำเร็จ ดูรหัสด้านล่าง');
+  },'go')));
+ });
+ if(isAdmin())cards.querySelectorAll('button').forEach(b=>b.disabled=true);
+ if(db.services.length)add(el('h2','บริการ'),...db.services.map(v=>el('div',v.n+': '+v.p+' บาท (ติดต่อร้าน)','box')));
+}
+function orders(){
+ add(el('h2','รหัสที่ซื้อแล้ว'),...db.orders.filter(o=>o.u===db.me).map(o=>el('div',o.n+': '+o.code,'box')));
+}
+function topup(){
+ add(el('h2','เติมเงิน'),el('p','ส่งลิงก์ซองของขวัญ TrueMoney หรือลิงก์สลิปจากธนาคาร แล้วรอแอดมินตรวจสอบ'));
+ if(/^https:\/\//.test(db.bank)){const a=el('a','เปิดลิงก์ชำระเงินของธนาคาร');a.href=db.bank;a.target='_blank';a.rel='noopener';add(a)}
+ form([['ลิงก์ TrueMoney หรือลิงก์ธนาคาร','url'],['จำนวนเงิน (บาท)','number']],'ส่งคำขอเติมเงิน',([l,v])=>{
+  let h='';try{const x=new URL(l);if(x.protocol==='https:')h=x.hostname}catch(e){}
+  const banks=['kasikornbank.com','scb.co.th','bangkokbank.com','krungthai.com','krungsri.com','ttbbank.com','gsb.or.th'];
+  if(h!=='gift.truemoney.com'&&!banks.some(d=>h===d||h.endsWith('.'+d)))return go('รับเฉพาะลิงก์ TrueMoney Wallet หรือลิงก์ธนาคาร');
+  if(db.tops.some(t=>t.l===l&&t.st!=='ปฏิเสธ'))return go('ลิงก์นี้ถูกส่งแล้ว');
+  db.tops.unshift({u:db.me,l,v:+v,t:Date.now(),st:'รอตรวจสอบ'});go('ส่งคำขอแล้ว');
+ });
+ db.tops.filter(t=>t.u===db.me).forEach(t=>add(el('div',t.v+' บาท: '+t.st,'box')));
+}
+function admin(){
+ if(!isAdmin())return;
+ const g=el('div','','grid');
+ g.append(...['แดชบอร์ด','ตกแต่งเว็บ','ตรวจเติมเงิน','ตั้งค่าเว็บไซต์','จัดการคูปอง','จัดการสินค้า','สินค้าบริการ','ประวัติต่างๆ','จัดการ User','ประวัติเข้าหลังบ้าน'].map(x=>btn(x,()=>{sub=x;go()},x===sub?'on':'')));
+ add(g,el('h2',sub));
+ if(sub==='แดชบอร์ด'){
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{d,v:db.orders.filter(o=>new Date(o.t).toDateString()===d.toDateString()).reduce((s,o)=>s+o.p,0)}});
+  const max=Math.max(1,...days.map(x=>x.v)),ch=el('div','','box bars');
+  days.forEach(x=>{const c=el('div',String(x.v)),bar=el('i');bar.style.height=x.v/max*80+'px';c.append(bar,x.d.getDate()+'/'+(x.d.getMonth()+1));ch.append(c)});
+  add(el('p','รายได้ย้อนหลัง 7 วัน'),ch);
+ }else if(sub==='ตกแต่งเว็บ'){
+  decorate();
+ }else if(sub==='ตรวจเติมเงิน'){
+  db.tops.filter(t=>t.st==='รอตรวจสอบ').forEach(t=>{
+   const amt=field('ยอดที่ได้รับจริง','number');amt.value=t.v;
+   add(el('div',t.u+' แจ้ง '+t.v+' บาท: '+t.l,'box'),amt,btn('อนุมัติ',()=>{const u=db.users.find(u=>u.n===t.u),v=+amt.value;if(!u||!(v>0))return;u.money+=v;t.v=v;t.st='อนุมัติ';go()},'go'),' ',btn('ปฏิเสธ',()=>{t.st='ปฏิเสธ';go()}));
+  });
+ }else if(sub==='ตั้งค่าเว็บไซต์'){
+  const f=form([['ชื่อร้าน'],['ข้อความประกาศ'],['ช่องทางติดต่อ']],'บันทึก',v=>{if(v[1]!==db.news)db.posts=[{m:v[1],t:Date.now()},...(db.posts||[{m:db.news}])].slice(0,10);db.name=v[0];db.news=v[1];db.contact=v[2];go('บันทึกแล้ว')});
+  f[0].value=db.name;f[1].value=db.news;f[2].value=db.contact||'';
+  const b=field('ลิงก์ชำระเงินธนาคารของร้าน (https://)','url');b.value=db.bank;
+  add(b,btn('บันทึกลิงก์',()=>{db.bank=b.value.trim();go('บันทึกแล้ว')},'go'));
+ }else if(sub==='จัดการคูปอง'){
+  db.coupons.forEach((c,i)=>line(c.c+' ลด '+c.v+' บาท'+(c.used?' (ใช้แล้ว)':''),del(db.coupons,i)));
+  form([['โค้ดคูปอง'],['ส่วนลด (บาท)','number']],'สร้างคูปอง',v=>{if(!db.coupons.some(c=>c.c===v[0]))db.coupons.push({c:v[0],v:+v[1]});go()});
+ }else if(sub==='จัดการสินค้า'){
+  db.items.forEach((x,i)=>line(x.n+' (เหลือ '+x.s+')',btn('แก้ไข',()=>{edit=x;go()}),del(db.items,i)));
+  const x=db.items.includes(edit)?edit:null;
+  const f=form([['ชื่อเกม'],['หมวดหมู่'],['ราคา (บาท)','number'],['จำนวน','number']],x?'บันทึกการแก้ไข':'เพิ่มสินค้า',v=>{const n={n:v[0],c:v[1],p:+v[2],s:Math.floor(+v[3])};x?Object.assign(x,n):db.items.push(n);edit=null;go('บันทึกแล้ว')});
+  if(x)[x.n,x.c,x.p,x.s].forEach((v,i)=>f[i].value=v);
+ }else if(sub==='สินค้าบริการ'){
+  db.services.forEach((x,i)=>line(x.n+' '+x.p+' บาท',del(db.services,i)));
+  form([['ชื่อบริการ'],['ราคา (บาท)','number']],'เพิ่มบริการ',v=>{db.services.push({n:v[0],p:+v[1]});go()});
+ }else if(sub==='ประวัติต่างๆ'){
+  [...db.orders.map(o=>({t:o.t,x:o.u+' ซื้อ '+o.n+' '+o.p+' บาท'})),...db.tops.map(o=>({t:o.t,x:o.u+' เติมเงิน '+o.v+' บาท ('+o.st+')'}))].sort((a,b)=>b.t-a.t).forEach(h=>add(el('div',h.x+', '+when(h.t),'box')));
+ }else if(sub==='จัดการ User'){
+  db.users.forEach(u=>line(u.n+', '+u.money+' บาท'+(u.off?' (ระงับ)':''),btn(u.off?'ปลดระงับ':'ระงับ',()=>{u.off=!u.off;go()})));
+ }else db.log.forEach(t=>add(el('div','แอดมินเข้าระบบเมื่อ '+when(t),'box')));
+}
+function draw(){
+ if(db.me&&!isAdmin()&&(!user()||user().off))db.me='';
+ title.textContent=db.name;paint();
+ wallet.textContent=user()?'เครดิต '+user().money+' บาท':'';
+ view.replaceChildren();nav.replaceChildren();
+ if(note)add(el('div',note,'box'));
+ note='';
+ if(!db.me)return login();
+ const tabs=isAdmin()?['หน้าหลัก','สินค้าทั่วไป','ติดต่อเรา','หลังร้าน']:['หน้าหลัก','เติมเงิน','สินค้าทั่วไป','สั่งซื้อ','ติดต่อเรา'];
+ if(!tabs.includes(page))page=tabs[0];
+ nav.append(...tabs.map(p=>btn(L('m_'+p)||p,()=>{page=p;ask=-1;go()},p===page?'on':'')));
+ wallet.append(' ',btn('ออกจากระบบ',()=>{db.me='';page='หน้าหลัก';go()}));
+ if(page==='หลังร้าน')admin();else if(page==='เติมเงิน')topup();else if(page==='สินค้าทั่วไป')shop();else if(page==='สั่งซื้อ')orders();else if(page==='ติดต่อเรา')add(el('h2','ติดต่อเรา'),el('div',db.contact||'ร้านยังไม่ได้ใส่ช่องทางติดต่อ','box'));else home();
+}
+draw();
+</script>
+</body>
+</html>
